@@ -116,6 +116,7 @@ var leipzig = Leipzig({
     noSpace: 'gloss--no-space',
     words: 'gloss__words',
     word: 'gloss__word',
+    spacer: 'gloss__word--spacer',
     abbr: 'gloss__abbr',
     line: 'gloss__line',
     lineNum: 'gloss__line--',
@@ -259,6 +260,18 @@ var leipzig = Leipzig({ spacing: false });
 
 This will add an additional class to the gloss container (`.gloss--no-space` by
 default), which removes the horizontal space.
+
+If `spacing` is set to false, you can still indicate spaces between words by
+adding an empty group (`{}`) where the space should be on each aligned line, e.g.:
+
+```html
+<div id="ainu">
+  <p>Usaopuspe aeyaykotuymasiramsuypa.</p>
+  <p>usa- opuspe {} a- e- yay- ko- tuyma- si- ram- suy -pa</p>
+  <p>various- rumors {} 1SG- APPL- REFL- APPL- far- REFL- heart- sway -ITER
+  <p>‘I wonder about various rumors.’</p>
+</div>
+```
 
 [Back to Top ↑](#)
 
@@ -507,6 +520,7 @@ Option            | Default                  | Description
 `noSpace`         | `gloss--no-space`        | Added to each element in `selector` when the `spacing` option is set to false
 `words`           | `gloss__words`           | Added to the group of words that are aligned
 `word`            | `gloss__word`            | Added to each word in the group of aligned words
+`spacer`          | `gloss__word--spacer`    | Added to empty words when `spacing` is `false`
 `abbr`            | `gloss__abbr`            | Added to morpheme abbreviations by the auto-tagger
 `line`            | `gloss__line`            | Added to each visible line in the gloss
 `lineNum`         | `gloss__line--`          | Added to each visible line in the gloss. The zero-indexed line number is automatically appended to the end of this class.
