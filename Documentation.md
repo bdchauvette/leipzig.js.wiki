@@ -22,8 +22,10 @@
     - [`afterFormat`](#configeventsafterformat)
   - [`classes`](#configclasses)
   - [`abbreviations`](#configabbreviations)
-- [`Leipzig#config()`](#leipzigconfig)
 - [`Leipzig#gloss()`](#leipziggloss)
+- [`Leipzig#config()`](#leipzigconfig)
+- [`Leipzig#addAbbreviations()`](#leipzigaddabbreviations)
+- [`Leipzig#setAbbreviations()`](#leipzigsetabbreviations)
 - [`Leipzig.abbreviations`](#leipzigabbreviations)
 
 ---
@@ -585,31 +587,6 @@ auto-tagging definitions](#default-definitions).
 
 ---
 
-# `Leipzig#config()`
-
-```javascript
-Leipzig.config(options : Object) -> Void
-```
-
-This option allows you to configure Leipzig.js after initializing it. The
-following code snippets have the same effect:
-
-```javascript
-// Setting config during initialization
-var leipzig = Leipzig({ async: true });
-
-// Setting config via Leipzig#config()
-var leipzig = Leipzig();
-leipzig.config({ async: true });
-```
-
-**NB:** The `config` method will only set the options passed in via the
-configuration object. All other settings will return to their default values.
-
-[Back to Top ↑](#)
-
----
-
 # `Leipzig#gloss()`
 
 ```javascript
@@ -646,6 +623,83 @@ but you can also use it with the synchronous API.
 
 ---
 
+# `Leipzig#config()`
+
+```javascript
+Leipzig.config(options : Object) -> Void
+```
+
+This option allows you to configure Leipzig.js after initializing it. The
+following code snippets have the same effect:
+
+```javascript
+// Setting config during initialization
+var leipzig = Leipzig({ async: true });
+
+// Setting config via Leipzig#config()
+var leipzig = Leipzig();
+leipzig.config({ async: true });
+```
+
+**NB:** The `config` method will only set the options passed in via the
+configuration object. All other settings will return to their default values.
+
+[Back to Top ↑](#)
+
+---
+
+# `Leipzig#addAbbreviations()`
+
+```javascript
+Leipzig.addAbbreviations(abbreviations : Object) -> Void
+```
+
+You can add multiple new abbreviations by calling `Leipzig.addAbbreviations` with
+a plain JavaScript object containing the new definitions.
+
+The following code will (1) replace the existing definition of COMP, and (2) add
+a new definition for DIM:
+
+```javascript
+var leipzig = Leipzig();
+var newAbbreviations = {
+  COMP: 'comparative',
+  DIM: 'diminutive'
+};
+
+leipzig.addAbbreviations(newAbbreviations);
+```
+
+[Back to Top ↑](#)
+
+---
+
+# `Leipzig#setAbbreviations()`
+
+```javascript
+Leipzig.setAbbreviations(abbreviations : Object) -> Void
+```
+
+You can completely replace the abbreviations by calling `Leipzig.setAbbreviations`
+with a plain JavaScript object containing the new definitions.
+
+For example, the following code will replace all existing definitions, leaving only
+ones for `COMP` and `DIM`:
+
+```javascript
+var leipzig = Leipzig();
+var newAbbreviations = {
+  COMP: 'comparative',
+  DIM: 'diminutive'
+};
+
+leipzig.setAbbreviations(newAbbreviations);
+```
+
+[Back to Top ↑](#)
+
+---
+
 # `Leipzig.abbreviations`
 
 Leipzig.js comes with a dictionary of the [Standard Leipzig Glossing Rule
@@ -654,28 +708,51 @@ baked in. The auto-tagging engine will use these definitions by default when
 attempting to assign `title` attributes to morpheme glosses.
 
 ## Modifying the abbreviations
-You can replace this dictionary completely by assigning a new `abbreviations`
-object on your `Leipzig()` instance:
-
-```javascript
-var leipzig = Leipzig();
-leipzig.abbreviations = { ABBREVIATION: 'definition' }
-```
-
-Or by setting the `abbreviations` config option when initializing Leipzig:
+You can replace this dictionary completely by setting the `abbreviations`
+config option when initializing Leipzig:
 
 ```javascript
 var newAbbreviations = { ABBREVIATION: 'definition' };
 var leipzig = Leipzig({ abbreviations: newAbbreviations });
 ```
 
-You can also modify specific entries in the dictionary by setting the relevant
-abbreviation to a different value. For example, to change `COMP` from
-*complementizer* to *comparative*, you could use the following:
+Or by calling `Leipzig#setAbbreviations()` after Leipzig has been initialized:
+
+```javascript
+var leipzig = Leipzig();
+var newAbbreviations = { ABBREVIATION: 'definition' };
+leipzig.setAbbreviations(newAbbreviations);
+```
+
+You can also add or modify specific entries in the dictionary by setting 
+the relevant key in the abbreviations dictionary to a different value. For
+example, to change `COMP` from *complementizer* to *comparative*, you could
+use the following:
 
 ```javascript
 var leipzig = Leipzig();
 leipzig.abbreviations.COMP = 'comparative';
+```
+
+Likewise, to add the a new entry -- `DIM` for *diminutive* -- you could do:
+
+```javascript
+var leipzig = Leipzig();
+leipzig.abbreviations.DIM = 'diminutive';
+```
+
+If you would like to modify many definitions at once, you can use the
+`Leipzig#addAbbreviations()` method. The following code redefines `COMP`
+and adds a new definition for `DIM`:
+
+```javascript
+var leipzig = Leipzig();
+var newAbbreviations = {
+  COMP: 'comparative',
+  DIM: 'diminutive'
+};
+
+leipzig.addAbbreviations(newAbbreviations);
 ```
 
 ## Default Definitions
